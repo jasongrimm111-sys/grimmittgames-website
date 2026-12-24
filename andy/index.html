@@ -8,14 +8,14 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#1a0f2e">
 <meta property="og:title" content="Happy Birthday, Andy">
-<meta property="og:description" content="Your present is wrapped. It opens on Christmas Day.">
+<meta property="og:description" content="Your present is wrapped. It opens on Christmas Eve.">
 <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <style>
 /* A birthday party at night: deep plum, balloons and bunting, a cake whose candles light up week by week, a wrapped present.
-   Nothing on this page says what the present is: that part is encrypted until Christmas Day. */
+   Nothing on this page says what the present is: that part is encrypted until Christmas Eve. */
 @font-face{font-family:'Space Grotesk';src:url('/fonts/SpaceGrotesk.woff2') format('woff2');font-weight:300 700;font-display:swap}
 :root{
   --night:#1a0f2e; --plum:#2a1846; --card:#2f1d4f; --line:rgba(255,255,255,.12); --cream:#fff6e9; --muted:#c7b9de;
@@ -90,12 +90,12 @@ body.waiting .unwrap{display:grid} body.waiting .before{display:none!important}
   <section class="before" style="display:grid;gap:14px">
     <p class="kicker">21 November</p>
     <h1>Happy Birthday,<span class="name">Andy!</span></h1>
-    <p class="lead">Your present this year is a <b>birthday present and a Christmas present in one</b>. It's far too good to open twice, so it stays wrapped until <b>Christmas Day</b>. No shaking. (Well, a little shaking.)</p>
+    <p class="lead">Your present this year is a <b>birthday present and a Christmas present in one</b>. It's far too good to open twice, so it stays wrapped until <b>Christmas Eve</b>. No shaking. (Well, a little shaking.)</p>
   </section>
 
-  <section class="card before" aria-label="Countdown to Christmas Day">
-    <h2>Opens on Christmas Day</h2>
-    <p>25 December, the moment the clock strikes midnight.</p>
+  <section class="card before" aria-label="Countdown to Christmas Eve">
+    <h2>Opens on Christmas Eve</h2>
+    <p>24 December, the moment the clock strikes midnight.</p>
     <div class="digits" role="timer" aria-live="off">
       <div class="tagd"><b id="dd">--</b><small>Days</small></div>
       <div class="tagd"><b id="hh">--</b><small>Hours</small></div>
@@ -144,7 +144,7 @@ body.waiting .unwrap{display:grid} body.waiting .before{display:none!important}
 
   <section class="unwrap" aria-live="polite">
     <div class="spin" aria-hidden="true"></div>
-    <h2>It's Christmas Day!</h2>
+    <h2>It's Christmas Eve!</h2>
     <p class="lead">Your present is on its way to this page: it can take a few minutes. Keep this page open and it will unwrap itself.</p>
   </section>
 
@@ -154,8 +154,8 @@ body.waiting .unwrap{display:grid} body.waiting .before{display:none!important}
 
 <script>
 (() => {
-  // midnight on Christmas Day, UK time (GMT in December); the candles count the weeks from the birthday
-  const START = Date.UTC(2026, 10, 21), TARGET = Date.UTC(2026, 11, 25);
+  // midnight on Christmas Eve (a day early, 2026-12-24), UK time (GMT in December); the candles count the weeks from the birthday
+  const START = Date.UTC(2026, 10, 21), TARGET = Date.UTC(2026, 11, 24);
   const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COLS = ['#ff5fa2', '#ffc83d', '#3fe0b0', '#6cc4ff', '#b48cff'];
@@ -172,7 +172,7 @@ body.waiting .unwrap{display:grid} body.waiting .before{display:none!important}
   // five candles on the cake
   { let g = ''; for (let i = 0; i < 5; i++){ const x = 92 + i*29; g += `<rect x="${x - 5}" y="66" width="10" height="40" rx="3" fill="${COLS[i]}"/><path class="flame off" id="fl${i}" d="M${x} 44 C${x + 9} 56 ${x + 7} 64 ${x} 64 C${x - 7} 64 ${x - 9} 56 ${x} 44 Z" fill="#ffc83d"/>`; } $('candles').innerHTML = g; }
   // the present: tap it, it wobbles, and it says nothing useful
-  const SAYS = ['Nice try.', 'Shaking it won\'t help.', 'Still wrapped.', 'Patience, Andy.', 'Nope. Christmas Day.', 'It\'s not socks. Probably.', 'That tickles.', 'Ask again on the 25th.'];
+  const SAYS = ['Nice try.', 'Shaking it won\'t help.', 'Still wrapped.', 'Patience, Andy.', 'Nope. Christmas Eve.', 'It\'s not socks. Probably.', 'That tickles.', 'Ask again on the 24th.'];
   let si = 0; const gb = $('giftBtn');
   gb.addEventListener('click', () => { gb.classList.remove('wobble'); void gb.offsetWidth; gb.classList.add('wobble'); $('say').textContent = SAYS[si++ % SAYS.length]; });
   // the countdown
@@ -186,7 +186,7 @@ body.waiting .unwrap{display:grid} body.waiting .before{display:none!important}
     for (let i = 0; i < 5; i++) $('fl' + i).classList.toggle('off', i >= lit);
     $('candleCap').textContent = lit >= 5 ? 'All five candles are lit. Nearly there.' : lit ? `${lit} of 5 candles lit: one more for every week closer to Christmas.` : 'A candle lights for every week closer to Christmas.';
   };
-  // the present itself is encrypted (gift.bin); its key is published at midnight on Christmas Day (key.json). #preview=KEY opens it early.
+  // the present itself is encrypted (gift.bin); its key is published at midnight on Christmas Eve (key.json). #preview=KEY opens it early.
   const fromHash = () => { const m = /preview=([A-Za-z0-9+/=_%-]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/') : null; };
   const getKey = async () => { const h = fromHash(); if (h) return h; try { const r = await fetch('key.json?t=' + Date.now(), { cache:'no-store' }); if (r.ok){ const j = await r.json(); return j.k || null; } } catch(e){} return null; };
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -224,7 +224,7 @@ body.waiting .unwrap{display:grid} body.waiting .before{display:none!important}
       if (alive && t - t0 < 9000) requestAnimationFrame(step); else x.clearRect(0, 0, W, H); };
     requestAnimationFrame(step);
   }
-  // start: Christmas Day already (or a preview link)? open it; otherwise count down
+  // start: Christmas Eve already (or a preview link)? open it; otherwise count down
   if (fromHash() || Date.now() >= TARGET) unlock(); else { tick(); timer = setInterval(tick, 1000); }
 })();
 </script>
