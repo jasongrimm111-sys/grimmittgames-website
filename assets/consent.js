@@ -14,7 +14,7 @@
   // the banner (bottom of the page, until a choice is made) and the Cookie settings / Accept / Reject buttons
   const ready = () => {
     const css = document.createElement('style');
-    css.textContent = ".ckbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;width:min(720px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 18px;border-radius:20px;background:rgba(19,23,34,.97);border:1px solid rgba(198,244,50,.45);box-shadow:0 18px 50px rgba(0,0,0,.5);color:#f4f1ea;font:400 15px/1.5 'Inter','Segoe UI',system-ui,sans-serif}"
+    css.textContent = ".ckbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483001;width:min(720px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 18px;border-radius:20px;background:rgba(19,23,34,.97);border:1px solid rgba(198,244,50,.45);box-shadow:0 18px 50px rgba(0,0,0,.5);color:#f4f1ea;font:400 15px/1.5 'Inter','Segoe UI',system-ui,sans-serif}"
       + ".ckbar[hidden]{display:none}.ckbar p{margin:0;flex:1 1 300px}.ckbar a{color:#c6f432;font-weight:600}.ckbtns{display:flex;gap:10px;flex:0 0 auto;margin-left:auto}"
       + ".ckb{font:600 1rem 'Space Grotesk','Segoe UI',system-ui,sans-serif;background:#c6f432;color:#11160a;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}"
       + ".ckb.ghost{background:transparent;color:#f4f1ea;border:1px solid rgba(244,241,234,.35)}.ckb:focus-visible,.cklink:focus-visible{outline:2px solid #c6f432;outline-offset:3px}"
